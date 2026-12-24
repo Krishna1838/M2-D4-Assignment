@@ -13,7 +13,8 @@ export function isValidAnswer(question: Question, index: number): boolean {
 }
 
 export function canGoNext(currentQuestion: number, totalQuestions: number): boolean {
-    return currentQuestion < totalQuestions - 1;
+    return currentQuestion >= 0 &&
+        currentQuestion < totalQuestions - 1;
 }
 
 export function canGoPrevious(currentQuestion: number): boolean {
@@ -35,6 +36,10 @@ export function calculateScore(
     questions: Question[],
     answers: number[]
 ): QuizResult {
+    if (!areAllQuestionsAnswered(questions, answers)) {
+        throw new Error("Invalid or incomplete answers.");
+    }
+
     let correct = 0;
 
     for (let i = 0; i < questions.length; i++) {
