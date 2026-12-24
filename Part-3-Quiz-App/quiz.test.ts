@@ -25,4 +25,4 @@ test("Last question boundary", !canGoNext(4, QUESTIONS.length));
 
 console.log("\nFailure Tests");
 test("Missing answers", !areAllQuestionsAnswered(QUESTIONS, []));
-test("Empty quiz", !areAllQuestionsAnswered([], []));
+test("Empty quiz", !areAllQuestionsAnswered([], []));tsc quiz.test.ts --strict --target ES2020 --module ES2020
